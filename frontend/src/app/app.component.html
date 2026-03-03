@@ -1,0 +1,73 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <section class="form-section">
+    <h2>{{ editingPost ? '編輯文章' : '新增文章' }}</h2>
+
+    <form (ngSubmit)="submitForm()">
+      <div class="form-group">
+        <label for="title">標題</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          [(ngModel)]="formTitle"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="content">內容</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="5"
+          [(ngModel)]="formContent"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit">
+        {{ editingPost ? '更新' : '新增' }}
+      </button>
+      <button type="button" (click)="startCreate()" *ngIf="editingPost">
+        取消編輯
+      </button>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <h2>文章列表</h2>
+
+    <div *ngIf="loading">載入中...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <table *ngIf="!loading && posts.length">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>標題</th>
+          <th>內容</th>
+          <th>建立時間</th>
+          <th>更新時間</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let post of posts">
+          <td>{{ post.id }}</td>
+          <td>{{ post.title }}</td>
+          <td>{{ post.content }}</td>
+          <td>{{ post.createdAt | date: 'yyyy/MM/dd HH:mm:ss' }}</td>
+          <td>{{ post.updatedAt | date: 'yyyy/MM/dd HH:mm:ss' }}</td>
+          <td>
+            <button type="button" (click)="startEdit(post)">編輯</button>
+            <button type="button" (click)="delete(post)">刪除</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!loading && !posts.length">目前沒有文章</p>
+  </section>
+</div>

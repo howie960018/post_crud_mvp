@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: demovs
+  datasource:
+    # localhost 代表你本機，5432 是預設埠號，最後的 demodb 是你的資料庫名稱
+    url: jdbc:postgresql://localhost:5432/postgres 
+    username: postgres
+    password: happy108  # 改成你剛才安裝時設定的密碼
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        # Hibernate 6 (Spring Boot 3.x 內建) 會自動偵測，
+        # 如果要手動指定，用這個最通用的：
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
